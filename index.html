@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalkShot 💬 📸</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="appbar">
+  <h1>TalkShot</h1>
+  <span class="tagline">💬 📸</span>
+  <span class="spacer"></span>
+  <button id="btn-import">JSON読み込み</button>
+  <button id="btn-export-json">JSON保存</button>
+  <button id="btn-export-png" class="primary">PNG書き出し</button>
+  <input type="file" id="file-import" accept="application/json" hidden>
+</header>
+<div class="layout">
+  <div class="editor">
+    <fieldset>
+      <legend>全体設定</legend>
+      <label class="row"><span>チャンネル名</span><input type="text" id="in-channel" placeholder="general"></label>
+      <label class="row"><span>トピック</span><input type="text" id="in-topic" placeholder="（空欄で非表示）"></label>
+      <label class="row"><span>テーマ</span>
+        <select id="in-theme">
+          <option value="light">ライト</option>
+          <option value="dark">ダーク</option>
+        </select>
+      </label>
+      <label class="row"><span>幅</span><input type="range" id="in-width" min="420" max="900" step="10"><span id="width-val" style="width:52px"></span></label>
+      <label class="row"><span>書き出し倍率</span>
+        <select id="in-scale">
+          <option value="0.5">0.5x</option>
+          <option value="0.75">0.75x</option>
+          <option value="1">1x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2x（Retina標準）</option>
+          <option value="3">3x</option>
+          <option value="4">4x</option>
+        </select>
+        <span id="export-size-info" style="color:var(--ui-muted);font-size:12px;white-space:nowrap"></span>
+      </label>
+      <label class="row"><span>ヘッダー</span>
+        <select id="in-header">
+          <option value="show">表示する</option>
+          <option value="hide">表示しない</option>
+        </select>
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>メンバー</legend>
+      <div id="user-list"></div>
+      <button id="btn-add-user">+ メンバーを追加</button>
+      <p class="hint">アイコンは画像アップロード・絵文字・イニシャル（自動）の3通り。画像はファイル内に埋め込まれ、外部送信されません。<br>
+      ぼやけを防ぐには <b>76px四方以上</b> の画像を推奨。小さい画像しかない場合は「くっきり表示」をお試しください。</p>
+    </fieldset>
+    <fieldset>
+      <legend>メッセージ</legend>
+      <div id="msg-list"></div>
+      <button id="btn-add-msg">+ メッセージを追加</button>
+      <p class="hint">
+        記法: <b>**太字**</b> / _斜体_ / ~打ち消し~ / `コード` / ```コードブロック``` / @名前 でメンション / [[伏せ字]] で黒塗り / URLは自動リンク風表示<br>
+        リアクションは「👍 3, 🎉 1」のようにカンマ区切りで入力
+      </p>
+    </fieldset>
+    <fieldset>
+      <legend>その他</legend>
+      <div class="btnrow">
+        <button id="btn-sample">サンプルを読み込む</button>
+        <button id="btn-clear">すべてクリア</button>
+      </div>
+      <p class="hint">編集内容はブラウザ（localStorage）に自動保存されます。</p>
+    </fieldset>
+  </div>
+  <div class="preview-wrap">
+    <div id="chat" class="chat"></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
